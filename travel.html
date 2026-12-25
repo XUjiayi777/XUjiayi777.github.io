@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Travel Atlas · Jiayi Xu</title>
+<meta name="attribution" content="Earth textures adapted from Solar System Scope (https://www.solarsystemscope.com/textures/) under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).">
 <style>*{box-sizing:border-box} :root{color-scheme:dark;--line:#cce3ff2b;--gold:#ffca82;--dim:#a7bdd5;--white:#f1f6ff}
 [hidden]{display:none!important}body{margin:0;color:var(--white);background:radial-gradient(ellipse at 69% 43%,#122d56 0%,#07182f 32%,#050f21 59%,#030a17 90%);font:15px/1.5 "Segoe UI",Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column}
 #sky{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
@@ -27,6 +28,11 @@ h1{font:normal clamp(45px,5vw,87px)/1.15 Georgia,serif;letter-spacing:-.052em;wo
 .country summary:hover,.country[open] summary{color:var(--gold)}
 .country summary small{color:var(--dim);font-size:12px;min-width:46px;white-space:nowrap;text-align:right}
 .covers{display:flex;margin-left:auto}
+.atlas-signature{display:flex;align-items:center;gap:16px}
+.continuation{border-left:1px solid var(--line);padding-left:16px;font-style:italic;color:#d4bb99}
+body:has(#add:not([hidden])) .continuation{display:none}
+@media(max-width:520px){.atlas-signature{align-items:flex-start;flex-direction:column;gap:3px}.continuation{border:0;padding-left:0}}
+img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 .covers img{width:34px;height:34px;border:2px solid #132440;border-radius:50%;object-fit:cover;margin-left:-10px}
 .country[open] .covers img{display:none}
 .country .row{margin-left:9px;padding:3px 5px 3px 16px;border-bottom:0;border-left:1px solid var(--line);margin-bottom:4px}
@@ -59,14 +65,14 @@ h1{font:normal clamp(45px,5vw,87px)/1.15 Georgia,serif;letter-spacing:-.052em;wo
 #picker{display:grid;place-items:center}#picker span{width:24px;height:24px;border:2px solid var(--gold);border-radius:50%;box-shadow:0 0 10px #000;display:grid;place-items:center}#picker span:before{content:"";height:4px;width:4px;border-radius:50%;background:white}
 #bar,#confirm{justify-content:center;gap:18px;min-height:56px;color:var(--dim);font-size:13px}
 .controls{background:#0c2039b0;border:1px solid var(--line);border-radius:25px;padding:2px 5px;color:#e6efff}.controls button{height:36px;width:39px;font-size:19px}
-footer{font-size:12px;color:#94abc4;border-top:1px solid var(--line);padding:18px 0;gap:15px}#credits a{text-decoration:underline;text-underline-offset:3px}
+footer{font-size:12px;color:#94abc4;border-top:1px solid var(--line);padding:18px 0;gap:15px}
 dialog{background:#0d1e35;border:1px solid #547297;border-radius:15px;color:#f4f7ff;padding:23px;width:min(490px,94vw);max-height:90svh}dialog::backdrop{background:#020915cc;backdrop-filter:blur(5px)}
 h2{margin:0;font-size:21px;overflow-wrap:anywhere}.heading{gap:12px}dialog label{display:block;flex:1;min-width:0;margin-top:12px;color:#d0dff4;font-size:13px}.fields,#thumbs{display:flex;gap:12px}
 dialog input,textarea{display:block;width:100%;border-radius:6px;padding:8px;background:#071324;border:1px solid #45617e;margin-top:5px;color:white;font-size:15px}
 #choose{font-size:13px;margin-top:7px;color:var(--gold)}
-#notice{font-size:13px;color:#b2c6df}#apply{padding:8px 15px;border-radius:7px}#remove{color:#ffaea7}#cancel,#exit,#credits button{font-size:25px}
+#notice{font-size:13px;color:#b2c6df}#apply{padding:8px 15px;border-radius:7px}#remove{color:#ffaea7}#cancel,#exit{font-size:25px}
 #thumbs{flex-wrap:wrap;margin-top:12px}#thumbs button{position:relative;width:68px;height:60px}#thumbs img{width:100%;height:100%;object-fit:cover}#thumbs b{position:absolute;top:-4px;right:-3px;width:21px;background:#030a17;border-radius:50%}
-#lightbox{width:min(840px,94vw)}#large{display:block;max-height:60svh;width:100%;object-fit:contain;margin-top:12px}#credits p{line-height:1.7;margin-bottom:0}#story:empty{display:none}#meetings h3{font-size:14px;color:var(--gold);margin-bottom:5px}#eventText{margin-top:0}#story,#eventText{white-space:pre-wrap;overflow-wrap:anywhere}
+#lightbox{width:min(840px,94vw)}#large{display:block;max-height:60svh;width:100%;object-fit:contain;margin-top:12px}#story:empty{display:none}#meetings h3{font-size:14px;color:var(--gold);margin-bottom:5px}#eventText{margin-top:0}#story,#eventText{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:850px){
 header{padding:14px 0}.brand{font-size:20px;gap:7px}.brand svg{width:34px}.tools{gap:10px;font-size:13px}.tools button{padding:6px 9px}
 main{display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:22px 0}.journey{display:contents}
@@ -116,7 +122,7 @@ footer{flex-wrap:wrap;gap:5px;padding:14px 0;font-size:11px}.pin span{font-size:
 <button class="new" id="add" hidden>＋ Add a place</button></section>
 <section class="world" aria-label="Interactive globe">
 <div id="viewport">
-<canvas id="earth" tabindex="0" aria-label="Drag to rotate. Use the arrow keys to rotate, plus or minus to zoom and Home to reset."></canvas>
+<canvas id="earth" aria-description="Earth textures adapted from Solar System Scope under CC BY 4.0." tabindex="0" aria-label="Drag to rotate. Use the arrow keys to rotate, plus or minus to zoom and Home to reset.">Earth textures adapted from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></canvas>
 <div id="pins"></div>
 <div id="picker" hidden><span></span></div>
 </div>
@@ -125,13 +131,11 @@ footer{flex-wrap:wrap;gap:5px;padding:14px 0;font-size:11px}.pin span{font-size:
 <button aria-label="Zoom in" title="Zoom in" id="plus">+</button>
 <button aria-label="Reset view" title="Reset view" id="reset"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button>
 <button aria-label="Spin globe" aria-pressed="false" title="Spin globe" id="spin"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 7M3 4v6h6"/></svg></button>
-<button aria-label="Globe credits" title="Globe credits" aria-haspopup="dialog" id="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></button>
 </div><span id="guide">Drag to rotate · Scroll to zoom</span></div>
 <div id="confirm" hidden><button id="pick">Use center point</button><button id="cancelPick">Cancel</button></div>
 </section>
 </main>
-<footer><span id="status" role="status">Jiayi Xu · Travel Atlas</span></footer>
-<dialog id="credits" aria-labelledby="creditTitle"><div class="heading"><h2 id="creditTitle">Globe credits</h2><form method="dialog"><button aria-label="Close">×</button></form></div><p>Globe textures adapted from <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p></dialog>
+<footer><div class="atlas-signature"><span id="status" role="status">Jiayi Xu · Travel Atlas</span><span class="continuation">To be continued · More trips to come</span></div></footer>
 <dialog id="editor" lang="zh-CN"><form id="placeForm">
 <div class="heading"><h2>编辑地点</h2><button type="button" id="cancel" aria-label="关闭">×</button></div>
 <div class="fields"><label>地名<input id="city" maxlength="48" required></label><label>国家<input id="country" list="countries" maxlength="54" required placeholder="选择或输入英文国名"><datalist id="countries"></datalist></label></div>
@@ -291,9 +295,16 @@ Promise.all(JSON.parse($('textures').textContent).map(texture)).then(t=>{[day,ni
 const local=location.protocol==='file:',original=local?'<!doctype html>\n'+document.documentElement.outerHTML:''
 let editing=false,dirtyAtlas=false,photos=[],idx=-1,current=0,page=0
 const editDialog=$('editor'),light=$('lightbox')
+$('large').draggable=false
+for(const type of ['contextmenu','dragstart']){
+ document.addEventListener(type,event=>{
+  if(event.target instanceof HTMLImageElement)event.preventDefault()
+ },true)
+}
 const pencil='<svg viewBox="0 0 24 24"><path d="M14 6l4 4M4 20l4-1 13-13-3-3L5 16z"/></svg>'
 function make(parent,tag,cls,txt){
  const el=document.createElement(tag)
+ if(tag==='img')el.draggable=false
  el.className=cls;if(txt!=null)el.textContent=txt;parent.appendChild(el);return el
 }
 function coord(p){
@@ -384,7 +395,7 @@ function showPhoto(i){
  $('eventText').textContent=data[i].events||'';$('meetings').hidden=!data[i].events
  photoPage();light.showModal()
 }
-$('info').onclick=()=>{stop();$('credits').showModal()}
+
 $('exit').onclick=()=>light.close()
 $('prev').onclick=()=>{page=(page+data[current].photos.length-1)%data[current].photos.length;photoPage()}
 $('next').onclick=()=>{page=(page+1)%data[current].photos.length;photoPage()}
